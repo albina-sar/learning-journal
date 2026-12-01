@@ -1,10 +1,10 @@
 import TodoList from "./components/TodoList";
-
+import Wheather from "./components/Weather";
 function App() {
   return (
     <div>
-      <TodoList/>
-
+      <Wheather />
+      <TodoList />
     </div>
   );
 }
