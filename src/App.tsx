@@ -1,14 +1,31 @@
-// import TodoList from "./components/TodoList";
-// import Wheather from "./components/Weather";
+import TodoList from "./components/TodoList/TodoList";
+import Weather from "./components/Weather/Weather";
+import { Link, Route, Routes } from "react-router-dom";
 import CatFactsApp from "./components/CatFacts/CatFacts";
+import Component from "./components/Sobes/Sob";
 
 
 function App() {
   return (
     <div>
-      {/* <Wheather />
-      <TodoList /> */}
-      <CatFactsApp />
+      <nav style={{ display: "flex", gap: "15px", marginBottom: "20px" }}>
+        <Link to="/">Главная</Link>
+        <Link to="/todos">Список дел</Link>
+        <Link to="/weather">Погода</Link>
+        <Link to="/cats">Факты о котах</Link>
+        <Link to="/comp">Компонент</Link>
+      </nav>
+
+      <Routes>
+        <Route path="/" element={<h2>Добро пожаловать в мой учебный проект! Выбери раздел выше 👆</h2>} />
+        <Route path="/todos" element={<TodoList />} />
+        <Route path="/weather" element={<Weather />} />
+        <Route path="/cats" element={<CatFactsApp />} />
+        <Route path="/comp" element={<Component initialCount={0}/>}/>
+        
+        {/* 3. Страница 404 (если ввели неверный адрес) */}
+        <Route path="*" element={<h1>404: Страница не найдена 😿</h1>} />
+      </Routes>
     </div>
   );
 }
