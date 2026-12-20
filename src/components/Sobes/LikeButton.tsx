@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-function ToDo() {
+function ToDos() {
   const [todos, setTodos] = useState([
     { id: 1, text: "Выучить React", done: false },
     { id: 2, text: "Сделать зарядку", done: true },
@@ -32,4 +32,4 @@ function ToDo() {
   );
 }
 
-export default ToDo;
+export default ToDos;

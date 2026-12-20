@@ -1,9 +1,9 @@
 import { Link, Route, Routes } from "react-router-dom";
 import CatFactsApp from "./components/CatFacts/CatFacts";
-import ToDo from "./components/Sobes/LikeButton";
+import ToDos from "./components/Sobes/LikeButton";
 import TodoList from "./components/TodoList/TodoList";
 import Weather from "./components/Weather/Weather";
-import TaskForm from "./components/Tasks/TaskForm";
+import ToDo from "./components/Tasks/ToDo";
 
 function App() {
   return (
@@ -29,8 +29,8 @@ function App() {
         <Route path="/todos" element={<TodoList />} />
         <Route path="/weather" element={<Weather />} />
         <Route path="/cats" element={<CatFactsApp />} />
-        <Route path="/comp" element={<ToDo />} />
-        <Route path="/task" element={<TaskForm />} />
+        <Route path="/comp" element={<ToDos />} />
+        <Route path="/task" element={<ToDo />} />
 
         {/* 3. Страница 404 (если ввели неверный адрес) */}
         <Route path="*" element={<h1>404: Страница не найдена 😿</h1>} />
