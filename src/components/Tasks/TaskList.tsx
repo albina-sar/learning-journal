@@ -1,8 +1,15 @@
-import TaskItem from "./TaskItem";
+import TaskItem from "./TaskItem"
+import type { Tasks } from "./type"
 
-function TaskList({ tasks, onDelete, onToggle }) {
+type TaskListProps = {
+  tasks: Tasks[]
+  onDelete: (id: number) => void
+  onToggle: (id: number) => void
+}
+
+function TaskList({ tasks, onDelete, onToggle }: TaskListProps) {
   if (tasks.length === 0) {
-    return <p>Список задач пуст. Добавьте первую задачу</p>;
+    return <p>Список задач пуст. Добавьте первую задачу</p>
   }
 
   return (
@@ -16,7 +23,7 @@ function TaskList({ tasks, onDelete, onToggle }) {
         />
       ))}
     </ul>
-  );
+  )
 }
 
-export default TaskList;
+export default TaskList

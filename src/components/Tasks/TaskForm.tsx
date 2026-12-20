@@ -1,79 +1,33 @@
-import { useState } from "react";
-import { type Tasks } from "./type";
+import { useState } from "react"
+import type { ChangeEvent } from "react"
 
-function TaskForm() {
-  const [tasks, setTasks] = useState<Tasks[]>([]);
-  const [text, setText] = useState("");
+type TaskFormProps = {
+  onAdd: (text: string) => void
+}
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setText(e.target.value);
-  };
+function TaskForm({ onAdd }: TaskFormProps) {
+  const [text, setText] = useState<string>("")
 
-  const handleAddButton = () => {
-    if (text.trim() === "") return;
-    const newTask = {
-      id: Date.now(),
-      text: text,
-      done: false,
-    };
+  const handleChange = (e: ChangeEvent<HTMLInputElement>): void => {
+    setText(e.target.value)
+  }
 
-    setTasks((prev) => [...prev, newTask]);
-    setText("");
-  };
-
-  const handleDelete = (id: number) => {
-    setTasks((prev) => prev.filter((t) => t.id !== id));
-  };
-
-  const handleToggle = (id: number) => {
-    setTasks((prev) =>
-      prev.map((t) => {
-        if (t.id === id) {
-          return { ...t, done: !t.done };
-        }
-        return t;
-      }),
-    );
-  };
-
-  const doneTask = tasks.filter((t) => t.done);
+  const handleSubmit = (): void => {
+    onAdd(text)
+    setText("")
+  }
 
   return (
     <div>
-      <h2>Мини-трекер задач 🎛️</h2>
-      <div>
-        <ul>
-          {tasks.length === 0
-            ? "Список задач пуст. Добавьте первую задачу"
-            : tasks.map((t) => (
-                <li
-                  style={{ textDecoration: t.done ? "line-through" : "none" }}
-                  key={t.id}
-                >
-                  {" "}
-                  <input
-                    type="checkbox"
-                    checked={t.done}
-                    onChange={() => handleToggle(t.id)}
-                  />
-                  {t.text}
-                  <button onClick={() => handleDelete(t.id)}>❌</button>
-                </li>
-              ))}
-        </ul>
-        <input
-          type="text"
-          value={text}
-          onChange={handleChange}
-          placeholder="Введите новую задачу"
-        />
-        <button onClick={handleAddButton}>Добавить</button>
-      </div>
-      <button>
-        Выполнено {doneTask.length} из {tasks.length}
-      </button>
+      <input
+        type="text"
+        value={text}
+        onChange={handleChange}
+        placeholder="Введите новую задачу"
+      />
+      <button onClick={handleSubmit}>Добавить</button>
     </div>
-  );
+  )
 }
 
-export default TaskForm;
+export default TaskForm

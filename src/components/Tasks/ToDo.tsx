@@ -1,33 +1,42 @@
 import { useState } from "react"
 import TaskForm from "./TaskForm"
 import TaskList from "./TaskList"
-import type { Tasks } from "./type";
+import type { Tasks } from "./type"
 
 function ToDo() {
-  const [tasks, setTasks] = useState<Tasks[]>([]);
-  
-  const handleAdd = (text: string) => {
-    if (text.trim() === "") return;
-    setTasks((prev) => [...prev, { id: Date.now(), text, done: false }]);
-  };
+  const [tasks, setTasks] = useState<Tasks[]>([])
 
-  const handleDelete = (id: number) => {
-setTasks(prev => prev.filter(t => t.id !== id))
+  const handleAdd = (text: string): void => {
+    if (text.trim() === "") return
+    setTasks((prev) => [...prev, { id: Date.now(), text, done: false }])
   }
 
-  const handleToggle = (id: number) => {
-    setTasks(prev => prev.map(t => t.id === id ? {...t, done: !t.done} : t))
+  const handleDelete = (id: number): void => {
+    setTasks((prev) => prev.filter((t) => t.id !== id))
   }
 
-  const doneCount = tasks.filter(t => t.done).length
+  const handleToggle = (id: number): void => {
+    setTasks((prev) =>
+      prev.map((t) => (t.id === id ? { ...t, done: !t.done } : t))
+    )
+  }
 
-  return(
+  const doneCount = tasks.filter((t) => t.done).length
+
+  return (
     <div>
-        <h2>Мини-трекер задач 🎛️</h2>
-
+      <h2>Мини-трекер задач 🎛️</h2>
+      <TaskForm onAdd={handleAdd} />
+      <TaskList
+        tasks={tasks}
+        onDelete={handleDelete}
+        onToggle={handleToggle}
+      />
+      <p>
+        Выполнено {doneCount} из {tasks.length}
+      </p>
     </div>
-)
+  )
 }
 
-
-export default ToDo;
+export default ToDo
