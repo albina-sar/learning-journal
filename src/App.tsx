@@ -3,6 +3,7 @@ import CatFactsApp from "./components/CatFacts/CatFacts";
 import ToDo from "./components/Sobes/LikeButton";
 import TodoList from "./components/TodoList/TodoList";
 import Weather from "./components/Weather/Weather";
+import TaskForm from "./components/Tasks/TaskForm";
 
 function App() {
   return (
@@ -13,6 +14,7 @@ function App() {
         <Link to="/weather">Погода</Link>
         <Link to="/cats">Факты о котах</Link>
         <Link to="/comp">Компонент</Link>
+        <Link to="/task">Еще один лист</Link>
       </nav>
 
       <Routes>
@@ -28,6 +30,7 @@ function App() {
         <Route path="/weather" element={<Weather />} />
         <Route path="/cats" element={<CatFactsApp />} />
         <Route path="/comp" element={<ToDo />} />
+        <Route path="/task" element={<TaskForm />} />
 
         {/* 3. Страница 404 (если ввели неверный адрес) */}
         <Route path="*" element={<h1>404: Страница не найдена 😿</h1>} />
