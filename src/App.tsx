@@ -1,6 +1,6 @@
 import { Link, Route, Routes } from "react-router-dom";
 import CatFactsApp from "./components/CatFacts/CatFacts";
-import ToDos from "./components/Sobes/LikeButton";
+import UsersList from "./components/Sobes/LikeButton";
 import TodoList from "./components/TodoList/TodoList";
 import Weather from "./components/Weather/Weather";
 import ToDo from "./components/Tasks/ToDo";
@@ -29,7 +29,7 @@ function App() {
         <Route path="/todos" element={<TodoList />} />
         <Route path="/weather" element={<Weather />} />
         <Route path="/cats" element={<CatFactsApp />} />
-        <Route path="/comp" element={<ToDos />} />
+        <Route path="/comp" element={<UsersList />} />
         <Route path="/task" element={<ToDo />} />
 
         {/* 3. Страница 404 (если ввели неверный адрес) */}

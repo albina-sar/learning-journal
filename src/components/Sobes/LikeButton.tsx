@@ -1,35 +1,53 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
-function ToDos() {
-  const [todos, setTodos] = useState([
-    { id: 1, text: "Выучить React", done: false },
-    { id: 2, text: "Сделать зарядку", done: true },
-    { id: 3, text: "Позвонить маме", done: false },
-  ]);
+type User = {
+  id: number;
+  name: string;
+  username: string;
+};
+function UsersList() {
+  const [users, setUsers] = useState<User[]>([]); 
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  const doneTodos = todos.filter((t) => t.done === true);
-  const newArray = todos.map((t) => (t.id === 2 ? { ...t, done: false } : t));
+  useEffect(() => {
+    async function getUser() {
+      setIsLoading(true); 
+      setError(null);
+      try {
+        const response = await fetch( 
+          `https://jsonplaceholder.typicode.com/users`,
+        );
+        if (!response.ok) {
+          throw new Error(`HTTP error: ${response.status}`);
+        }
+        const data: User[] = await response.json(); 
+        setUsers(data); 
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "Что-то пошло не так")
+      } finally {
+        setIsLoading(false);
+      }
+    }
+    getUser();
+  }, []);
+
+  if (isLoading === true) return <p>Загрузка...</p>;
+  if (error) return <p>Ошибка</p>;
+
   return (
     <div>
-      {/* Задание 1: все задачи через map + key */}
+      <h2>Список пользователей</h2>
       <ul>
-        {todos.map((t) => (
-          <li key={t.id}>{t.text}</li>
+        {users.map((u) => (
+          <li key={u.id}>
+            {u.name} — {u.username}
+          </li>
         ))}
       </ul>
-
-      {/* Задание 2: отфильтрованные выполненные */}
-      <h3>Выполненные:</h3>
-      <ul>
-        {doneTodos.map((t) => (
-          <li key={t.id}>{t.text}</li>
-        ))}
-      </ul>
-      <ul>{newArray.map((t) => (
-          <li key={t.id}>{t.text}</li>
-        ))}</ul>
+      <button>Обновить</button>
     </div>
   );
 }
 
-export default ToDos;
+export default UsersList;
