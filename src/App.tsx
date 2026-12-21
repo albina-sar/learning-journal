@@ -5,6 +5,7 @@ import TodoList from "./components/TodoList/TodoList";
 import Weather from "./components/Weather/Weather";
 import ToDo from "./components/Tasks/ToDo";
 
+
 function App() {
   return (
     <div>
@@ -15,6 +16,7 @@ function App() {
         <Link to="/cats">Факты о котах</Link>
         <Link to="/comp">Компонент</Link>
         <Link to="/task">Еще один лист</Link>
+        
       </nav>
 
       <Routes>
@@ -31,6 +33,7 @@ function App() {
         <Route path="/cats" element={<CatFactsApp />} />
         <Route path="/comp" element={<UsersList />} />
         <Route path="/task" element={<ToDo />} />
+        
 
         {/* 3. Страница 404 (если ввели неверный адрес) */}
         <Route path="*" element={<h1>404: Страница не найдена 😿</h1>} />

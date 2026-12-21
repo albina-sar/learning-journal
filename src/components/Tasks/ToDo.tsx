@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useRef, useState } from "react"
 import TaskForm from "./TaskForm"
 import TaskList from "./TaskList"
 import type { Tasks } from "./type"
@@ -40,6 +40,3 @@ function ToDo() {
 }
 
 export default ToDo
-
-
-
