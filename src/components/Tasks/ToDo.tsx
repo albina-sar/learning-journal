@@ -1,7 +1,10 @@
-import { useRef, useState } from "react"
+import { useState } from "react"
 import TaskForm from "./TaskForm"
 import TaskList from "./TaskList"
 import type { Tasks } from "./type"
+import { UserContext } from "./UserContext"
+import type { User } from "./UserContext"
+
 
 function ToDo() {
   const [tasks, setTasks] = useState<Tasks[]>([])
@@ -23,15 +26,19 @@ function ToDo() {
 
   const doneCount = tasks.filter((t) => t.done).length
 
+  const user: User = {name: 'Аня', theme: 'dark'}
+
   return (
     <div>
       <h2>Мини-трекер задач 🎛️</h2>
       <TaskForm onAdd={handleAdd} />
-      <TaskList
+      <UserContext.Provider value={user}><TaskList
         tasks={tasks}
         onDelete={handleDelete}
         onToggle={handleToggle}
-      />
+      /></UserContext.Provider>
+      
+      
       <p>
         Выполнено {doneCount} из {tasks.length}
       </p>

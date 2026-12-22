@@ -1,4 +1,6 @@
 import type { Tasks } from "./type"
+import { useContext } from "react"
+import { UserContext } from "./UserContext"
 
 type TaskItemProps = {
   task: Tasks
@@ -7,6 +9,9 @@ type TaskItemProps = {
 }
 
 function TaskItem({ task, onDelete, onToggle }: TaskItemProps) {
+
+  const user = useContext(UserContext)
+
   return (
     <li style={{ textDecoration: task.done ? "line-through" : "none" }}>
       <input
@@ -14,7 +19,7 @@ function TaskItem({ task, onDelete, onToggle }: TaskItemProps) {
         checked={task.done}
         onChange={() => onToggle(task.id)}
       />
-      {task.text}
+      {task.text} - автор {user?.name}
       <button onClick={() => onDelete(task.id)}>❌</button>
     </li>
   )
