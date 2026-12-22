@@ -4,6 +4,7 @@ import UsersList from "./components/Sobes/LikeButton";
 import TodoList from "./components/TodoList/TodoList";
 import Weather from "./components/Weather/Weather";
 import ToDo from "./components/Tasks/ToDo";
+import RenderCounter from "./components/NEWFolder/training";
 
 
 function App() {
@@ -16,6 +17,7 @@ function App() {
         <Link to="/cats">Факты о котах</Link>
         <Link to="/comp">Компонент</Link>
         <Link to="/task">Еще один лист</Link>
+        <Link to="/new">Новый лист</Link>
         
       </nav>
 
@@ -33,6 +35,7 @@ function App() {
         <Route path="/cats" element={<CatFactsApp />} />
         <Route path="/comp" element={<UsersList />} />
         <Route path="/task" element={<ToDo />} />
+        <Route path="/new" element={<RenderCounter />} />
         
 
         {/* 3. Страница 404 (если ввели неверный адрес) */}
