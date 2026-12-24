@@ -1,25 +1,24 @@
 import { useContext, useEffect, useRef, useState } from "react";
-import type { User } from "./context";
 import { UserContext } from "./context";
 import ProfileList from "./ProfileList";
 import type { Author, Note } from "./type";
-
 
 function Profile() {
   const [notes, setNotes] = useState<Note[]>([]);
   const [text, setText] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
-  const [author, setAuthor] = useState<Author | undefined>(undefined);
-  const focusRef = useRef<HTMLInputElement>(null)
-  const countRef = useRef(0)
+  const [author, setAuthor] = useState<Author | null>(null);
+  const focusRef = useRef<HTMLInputElement>(null);
+  const countRef = useRef(0);
 
- const handleFocus = () => {
-     if(focusRef.current) {
-        focusRef.current.focus()
-     }
- }
-const counter = countRef.current +=1
+  const handleFocus = () => {
+    if (focusRef.current) {
+      focusRef.current.focus();
+    }
+  };
+  countRef.current += 1;
+
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setText(e.target.value);
   };
@@ -51,7 +50,7 @@ const counter = countRef.current +=1
           throw new Error("Error");
         }
         const data = await response.json();
-        return setAuthor(data);
+        setAuthor(data);
       } catch (err) {
         setError("Error");
       } finally {
@@ -60,16 +59,14 @@ const counter = countRef.current +=1
     }
     getUser();
   }, []);
-
+  const user = useContext(UserContext);
   if (error) return <p>Ошибка</p>;
   if (isLoading) return <p>Загрузка</p>;
 
-  const user = useContext(UserContext)
-
   return (
-    <UserContext.Provider value={user}>
+    <div>
       <h2>Профиль пользователя 📜</h2>
-      <p>Количество рендеров {counter}</p>
+      <p>Количество рендеров {countRef.current}</p>
       {author?.name} {author?.email} {user?.theme}
       <h2>Список заметок 📜</h2>
       {notes.length === 0 && (
@@ -77,7 +74,7 @@ const counter = countRef.current +=1
       )}
       <ProfileList notes={notes} onDelete={handleDelete} />
       <input
-      ref={focusRef}
+        ref={focusRef}
         type="text"
         placeholder="Введите новую заметку"
         value={text}
@@ -85,7 +82,7 @@ const counter = countRef.current +=1
       />
       <button onClick={() => handleAdd(text)}>Добавить</button>
       <button onClick={handleFocus}>Фокус</button>
-    </UserContext.Provider>
+    </div>
   );
 }
 

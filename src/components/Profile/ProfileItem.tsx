@@ -1,5 +1,4 @@
 import type { Note } from "./type";
-import Profile from "./Profile";
 
 export type ProfileItemProps = {
     note: Note
